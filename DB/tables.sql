@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS member (
+CREATE TABLE IF NOT EXISTS members (
     id INT AUTO_INCREMENT,
     given_name VARCHAR(128) NOT NULL,
     surname VARCHAR(128) NOT NULL,
@@ -7,13 +7,13 @@ CREATE TABLE IF NOT EXISTS member (
     UNIQUE KEY uq_member_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS chore(
+CREATE TABLE IF NOT EXISTS chores (
     id INT AUTO_INCREMENT,
     chore_name VARCHAR(128) NOT NULL,
     PRIMARY KEY (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS chore_task(
+CREATE TABLE IF NOT EXISTS chore_task (
     id INT AUTO_INCREMENT,
     chore_id INT NOT NULL,
     description VARCHAR(255),
