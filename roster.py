@@ -46,7 +46,7 @@ data_module = DataModule()
 def hello_world():
     return "<p>Hello world<p>"
 
-@app.route("/schedule")
+@app.get("/weekly_schedule")
 def get_schedule():   
     schedule = data_module.get_weekly_schedule( get_db() )
 
@@ -55,40 +55,8 @@ def get_schedule():
 
     return jsonify(schedule)
 
+#Get tasks for a specific chore, including the person who's assigned to it
 
+#Check off that an entire chore is done
 
-
-
-
-# --- Example API Routes ---
-
-# @app.get("/users/<int:user_id>")
-# def get_user(user_id):
-#     conn = get_db()
-#     with conn.cursor(dictionary=True) as cursor:
-#         cursor.execute("SELECT id, name, email FROM users WHERE id = %s", (user_id,))
-#         user = cursor.fetchone()
-    
-#     if not user:
-#         return jsonify({"error": "User not found"}), 404
-#     return jsonify(user)
-
-# @app.post("/users")
-# def create_user():
-#     data = request.get_json()
-#     conn = get_db()
-#     try:
-#         with conn.cursor() as cursor:
-#             cursor.execute(
-#                 "INSERT INTO users (name, email) VALUES (%s, %s)",
-#                 (data["name"], data["email"])
-#             )
-#             conn.commit()
-#             new_id = cursor.lastrowid
-#         return jsonify({"id": new_id, "name": data["name"]}), 201
-#     except Error as e:
-#         conn.rollback()
-#         return jsonify({"error": str(e)}), 400
-
-# if __name__ == "__main__":
-#     app.run(debug=True)
+#Check off that a chore task is done
