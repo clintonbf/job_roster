@@ -56,6 +56,17 @@ def get_schedule():
     return jsonify(schedule)
 
 #Get tasks for a specific chore, including the person who's assigned to it
+@app.get("/chore_tasks/<string:chore_name")
+def get_chore_tasks(chore_name):
+    tasks = data_module.get_chore_tasks( get_db(), chore_name )
+
+    return jsonify(tasks)
+
+@app.get("/this_week")
+def get_this_week():
+    this_week = data_module.get_weekly_schedule_with_tasks( get_db() )
+
+    return jsonify(this_week)
 
 #Check off that an entire chore is done
 
